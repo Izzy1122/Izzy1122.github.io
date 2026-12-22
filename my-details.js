@@ -35,23 +35,35 @@ window.MY_DETAILS = {
     "Data analytics": "Power BI, DAX, Power Query, Python, pandas, star schema modelling",
     "Data engineering": "Azure Data Factory, Data Lake Storage Gen2, Databricks, PySpark, Synapse serverless SQL, Parquet",
     "AI for business": "Content generation, prompt and brief writing, research summaries, human-reviewed workflows",
+    "Business analysis": "Requirements gathering, KPI and performance analysis, risk assessment, project planning, process analysis",
     "Working tools": "Git, GitHub, SQL, pytest, ESLint, VS Code, Claude Code"
   },
 
   // ---------- CV page: optional sections ----------
-  // These stay hidden while empty. To add an entry, copy the example line
-  // between the [ ] brackets, remove the // and fill in your own details.
+  // A section stays hidden while it is empty. To add an entry, copy an existing
+  // one, paste it below, and change the words. Put a comma between entries.
+  // "details" can be one sentence, or a list of points inside [ ] brackets.
   experience: [
-    // { title: "Job title", place: "Company", dates: "2024 to 2026", details: "What you did." },
+    { title: "Business Analyst", place: "Apparel retail business (since sold and rebranded)", dates: "Jul 2024 – Aug 2025", details: [
+      "Analysed project performance data and business KPIs to identify trends, risks and opportunities, giving managers evidence for decisions.",
+      "Produced reports and presentations covering findings, recommendations and project performance indicators for business stakeholders.",
+      "Assessed delivery risks, rated their impact and recommended actions to reduce them.",
+      "Evaluated project outcomes, sustainability impacts and organisational effectiveness through structured research and data."
+    ] },
+    { title: "Sole Trader: Retail, E-commerce & Courier Services", place: "Self-employed, London", dates: "Nov 2025 – Present", details: [
+      "Run an independent business across retail, online sales and courier delivery, managing sales, deliveries and customer relationships from start to finish.",
+      "Build data and software projects alongside the business, listed in this CV."
+    ] }
   ],
   education: [
-    // { title: "Course or qualification", place: "School or university", dates: "2020 to 2023", details: "" },
+    { title: "MSc Project Management", place: "University of the West of England, Bristol", dates: "2023", details: "Modules: Leadership, Strategic Planning, Analytical Thinking, Risk Management, Stakeholder Communication." },
+    { title: "BSc Computer Science", place: "Delta State University", dates: "2021", details: "" }
   ],
   certifications: [
     // { title: "Certificate name", place: "Awarded by", dates: "2026", details: "" },
   ],
 
-  // Optional: if you later make a PDF CV, put it in the assets folder and
-  // write its location here, for example "assets/my-cv.pdf".
-  cvPdf: ""
+  // The PDF behind the "Download PDF" button. To replace it, upload a new file
+  // with the same name to the assets folder. Leave as "" to hide the button.
+  cvPdf: "assets/my-cv.pdf"
 };

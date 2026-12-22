@@ -22,11 +22,16 @@ if (my) {
     el.querySelector('ul').replaceChildren(...items.map(x => {
       const li = document.createElement('li');
       li.append(make('h3', x.title), make('p', [x.place, x.dates].filter(Boolean).join(', ')));
-      if (x.details) li.append(make('p', x.details));
+      if (Array.isArray(x.details)) {
+        const points = make('ul', '');
+        points.className = 'points';
+        points.append(...x.details.map(t => make('li', t)));
+        li.append(points);
+      } else if (x.details) li.append(make('p', x.details));
       return li;
     }));
   });
-  all('[data-my-pdf]', el => { if (my.cvPdf) { el.href = my.cvPdf; el.hidden = false; } });
+  all('[data-my-pdf]', el => { el.hidden = !my.cvPdf; if (my.cvPdf) el.href = my.cvPdf; });
   if (my.name) document.title = document.title.replace('Israel Obiomah', my.name);
 }
 document.querySelectorAll('[data-print]').forEach(b => { b.hidden = false; b.addEventListener('click', () => window.print()); });

@@ -246,6 +246,7 @@ dialog p{padding:14px 18px 20px;text-align:center;font-size:16px;margin:0}
 .cv-contact{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:22px;color:var(--ink);font-weight:500}.cv-contact a{overflow-wrap:anywhere}.cv-contact a:hover{color:var(--sage)}
 .cv section{margin-top:44px;padding-top:26px;border-top:1px solid #c5cdc5}.cv section h2{font-size:26px;margin-bottom:14px}.cv section>p{max-width:75ch}
 .cv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:18px}.cv-list p{margin:4px 0 0}.cv-list a{border-bottom:1px solid #a9b4ab}
+.cv-list.one{grid-template-columns:minmax(0,1fr)}.points{margin-top:8px;max-width:80ch}.points li{list-style:disc;margin:0 0 4px 20px}
 @media(max-width:720px){.cv-list{grid-template-columns:minmax(0,1fr)}}
 @media print{
   @page{size:A4;margin:12mm 14mm}
@@ -253,6 +254,6 @@ dialog p{padding:14px 18px 20px;text-align:center;font-size:16px;margin:0}
   .cv{padding:0;font-size:9.5pt;line-height:1.35}.skip,.cv~*,body:has(.cv) footer{display:none}
   .page-head.cv h1{font-size:24pt;margin:0 0 2pt}.cv .lede{font-size:11pt}.cv-contact{margin-top:6pt;gap:2pt 14pt}
   .cv section{margin-top:7pt;padding-top:6pt}.cv section h2{font-size:13pt;margin-bottom:4pt;break-after:avoid}.cv h3{font-size:11pt}
-  .cv-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7pt 18pt;margin-top:4pt}.cv-list li{break-inside:avoid}.cv-list p{margin-top:1pt}.cv .small{font-size:8.5pt}.cv section>p{max-width:none}
+  .cv-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7pt 18pt;margin-top:4pt}.cv-list li{break-inside:avoid}.cv-list.one{grid-template-columns:minmax(0,1fr)}.points{margin-top:2pt;max-width:none}.points li{margin-bottom:1pt}.cv-list p{margin-top:1pt}.cv .small{font-size:8.5pt}.cv section>p{max-width:none}.cv section>p.small{break-after:avoid}
   .cv .skills div{grid-template-columns:110pt minmax(0,1fr);padding:2pt 0}.cv .skills dt{font-size:9.5pt}
 }
