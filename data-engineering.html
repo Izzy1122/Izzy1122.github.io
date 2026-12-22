@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Engineering | Israel Obiomah</title>
+  <meta name="description" content="Data pipelines built with Azure Data Factory, Databricks, Synapse, Python and Power BI.">
+  <meta name="theme-color" content="#fbfbf9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Data Engineering | Israel Obiomah">
+  <meta property="og:description" content="Data pipelines built with Azure Data Factory, Databricks, Synapse, Python and Power BI.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true" data-my="initials">IO</span><span data-my="name">Israel Obiomah</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html#software">Software</a><a href="data-analytics.html">Data Analytics</a><a href="data-engineering.html" aria-current="page">Data Engineering</a><a href="ai-for-business.html">AI for Business</a><a href="index.html#about">About</a><a href="index.html#cv">CV</a><a class="nav-contact" href="index.html#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+<div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Data Engineering</p><h1>Data pipelines and architecture</h1><p class="lede">Two projects that take raw files through ingestion, transformation and modelling to a layer people can query and report on.</p></div></div><section class="section case" style="padding-top:0" id="azure"><div class="wrap"><h2>Azure sales data pipeline</h2><p class="lede" style="margin-bottom:40px">An end-to-end cloud pipeline that moves CRM sales data from an on-premises folder to a Power BI report.</p><ol class="flow" style="list-style:none;padding:0"><li><strong>Ingest</strong><span>Azure Data Factory copies five CSV files from an on-premises folder</span></li><li><strong>Store</strong><span>Raw files land in Azure Data Lake Storage Gen2</span></li><li><strong>Transform</strong><span>Databricks and PySpark clean, trim and remove duplicates</span></li><li><strong>Serve</strong><span>Synapse serverless SQL exposes the data as five views</span></li><li><strong>Report</strong><span>Power BI reads the views for sales reporting</span></li></ol><div class="solo" style="margin-top:0"><figure><a class="zoom" href="assets/img/azure-pipeline.jpg" data-caption="The Data Factory pipeline: five copy activities, then a success or failure notification"><div class="frame"><picture><source type="image/avif" srcset="assets/img/azure-pipeline-752.avif 752w" sizes="(max-width:940px) 92vw, 900px"><img src="assets/img/azure-pipeline.jpg" width="752" height="200" alt="Azure Data Factory pipeline with five copy activities followed by success and failure notifications" loading="lazy" decoding="async"></picture></div></a><figcaption>The Data Factory pipeline: five copy activities, then a success or failure notification</figcaption></figure></div>
+<div class="case-grid"><div><section><h3>Project objective</h3><p>Bring five related sales files into the cloud, clean them consistently and make them available for SQL queries and reporting without a dedicated database server.</p></section><section><h3>Data processing</h3><p>A self-hosted integration runtime connects the local folder to Azure. Data Factory copies accounts, products, sales teams, a data dictionary and 8,800 sales opportunities into the raw zone.</p></section><section><h3>Transformation</h3><p>A Databricks notebook uses PySpark to remove duplicates and empty rows and to trim text fields, then writes to a separate transformed zone.</p></section></div>
+<div><section><h3>Serving and reporting</h3><p>Synapse serverless SQL reads the transformed files through five views. Power BI connects to those views to report on deals, accounts, sectors and sales agents.</p></section><section><h3>Documented outcomes</h3><ul class="ticks"><li>Runs on a schedule or on demand, and sends a notification on success or failure</li><li>The report’s 6,711 closed deals match the source file: 4,238 won and 2,473 lost</li><li>One scheduled run failed when the local machine was offline, and the cause is documented in the project</li></ul></section></div></div>
+<div class="pair"><figure><a class="zoom" href="assets/img/azure-databricks.jpg" data-caption="Databricks: PySpark cleaning step"><div class="frame"><picture><source type="image/avif" srcset="assets/img/azure-databricks-850.avif 850w" sizes="(max-width:720px) 92vw, 46vw"><img src="assets/img/azure-databricks.jpg" width="850" height="596" alt="Databricks notebook cell cleaning a sales dataset with PySpark" loading="lazy" decoding="async"></picture></div></a><figcaption>Databricks: PySpark cleaning step</figcaption></figure><figure><a class="zoom" href="assets/img/azure-synapse.jpg" data-caption="Synapse: querying a view over the transformed data"><div class="frame"><picture><source type="image/avif" srcset="assets/img/azure-synapse-647.avif 647w" sizes="(max-width:720px) 92vw, 46vw"><img src="assets/img/azure-synapse.jpg" width="647" height="362" alt="Synapse SQL editor querying a view over the transformed sales data" loading="lazy" decoding="async"></picture></div></a><figcaption>Synapse: querying a view over the transformed data</figcaption></figure></div>
+<div class="solo"><figure><a class="zoom" href="assets/img/azure-powerbi.jpg" data-caption="Power BI: the finished sales report"><div class="frame"><picture><source type="image/avif" srcset="assets/img/azure-powerbi-901.avif 901w" sizes="(max-width:720px) 92vw, 46vw"><img src="assets/img/azure-powerbi.jpg" width="901" height="504" alt="Power BI report showing won deals by product, revenue by account and sales by month" loading="lazy" decoding="async"></picture></div></a><figcaption>Power BI: the finished sales report</figcaption></figure></div>
+<ul class="tools"><li>Azure Data Factory</li><li>Data Lake Storage Gen2</li><li>Azure Databricks</li><li>PySpark</li><li>Synapse serverless SQL</li><li>Power BI</li></ul>
+</div></section>
+<section class="section tint" id="olist-pipeline"><div class="wrap"><h2>E-commerce data pipeline</h2><p class="lede" style="margin-bottom:40px">The Python pipeline behind the e-commerce dashboard, with separate scripts for each stage and each dataset.</p>
+<ol class="flow" style="list-style:none;padding:0"><li><strong>Ingest</strong><span>Seven CSV files are read and saved as raw Parquet</span></li><li><strong>Clean</strong><span>Column names and dates are standardised and duplicates removed</span></li><li><strong>Model</strong><span>Three dimension tables and four fact tables are created</span></li><li><strong>Store</strong><span>Raw, clean and modelled tables are kept as separate files</span></li><li><strong>Report</strong><span>Power BI uses the model for its measures and visuals</span></li></ol>
+<div class="case-grid" style="margin-top:0"><div><section><h3>Project objective</h3><p>Turn separate order, customer, product, seller, payment and review files into a model that supports consistent reporting.</p></section></div><div><section><h3>Workflow design</h3><p>Every dataset has its own ingestion and cleaning script, so a change to one source does not require the others to be rewritten. Parquet keeps data types intact between stages.</p></section></div></div>
+<ul class="tools"><li>Python</li><li>pandas</li><li>Parquet</li><li>Star schema</li><li>Power BI</li></ul><p style="margin-top:24px"><a class="text-link" href="data-analytics.html#ecommerce">See the analysis built on this pipeline</a></p></div></section>
+  </main>
+  <footer><span>© <span id="year">2026</span> <span data-my="name">Israel Obiomah</span></span><span>Software, Data &amp; AI</span><a href="#main">Back to top</a></footer>
+  <script src="my-details.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
